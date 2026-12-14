@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="join_title">Join a tailnet</string>
+    <string name="join_server_label">Control server</string>
+    <string name="join_key_label">Auth key: %1$s</string>
+    <string name="join_as_new_account">This phone is already signed in. The tailnet will be added as a new account, and TailSocks switches to it.</string>
+    <string name="join_as_this_account">TailSocks will sign in to this tailnet with the key and connect.</string>
+    <string name="join_warning">Join only if you made this link yourself, for example in your Headplane. Whoever runs this server can route this phone\'s tailnet traffic.</string>
+    <string name="join_confirm">Join</string>
+    <string name="join_cancel">Cancel</string>
+    <string name="join_close">Close</string>
+    <string name="join_signing_in">Signing in…</string>
+    <string name="join_done_title">Joined</string>
+    <string name="join_done_body">This phone is now on the tailnet at %1$s.</string>
+    <string name="join_failed_title">Could not sign in</string>
+    <string name="join_failed_body">The key may have expired or been used already, or the server could not be reached. Create a new link and try again.</string>
+    <string name="join_open_app">Open TailSocks</string>
+    <string name="join_invalid_title">This link doesn\'t work</string>
+    <string name="join_invalid_link">It is not a TailSocks join link.</string>
+    <string name="join_invalid_server">Its server address is missing, malformed, or plain http to a public address.</string>
+    <string name="join_invalid_key">Its key is missing or cannot sign a device in.</string>
+</resources>

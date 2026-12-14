@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="join_title">Подключиться к tailnet</string>
+    <string name="join_server_label">Сервер управления</string>
+    <string name="join_key_label">Ключ авторизации: %1$s</string>
+    <string name="join_as_new_account">На этом телефоне уже выполнен вход. Tailnet будет добавлен как новый аккаунт, и TailSocks переключится на него.</string>
+    <string name="join_as_this_account">TailSocks войдёт в этот tailnet с ключом и подключится.</string>
+    <string name="join_warning">Подключайтесь, только если сами создали эту ссылку, например в своём Headplane. Владелец сервера может направлять трафик tailnet этого телефона.</string>
+    <string name="join_confirm">Подключиться</string>
+    <string name="join_cancel">Отмена</string>
+    <string name="join_close">Закрыть</string>
+    <string name="join_signing_in">Вход…</string>
+    <string name="join_done_title">Подключено</string>
+    <string name="join_done_body">Телефон теперь в tailnet на %1$s.</string>
+    <string name="join_failed_title">Не удалось войти</string>
+    <string name="join_failed_body">Возможно, ключ истёк или уже использован, либо сервер недоступен. Создайте новую ссылку и попробуйте снова.</string>
+    <string name="join_open_app">Открыть TailSocks</string>
+    <string name="join_invalid_title">Ссылка не работает</string>
+    <string name="join_invalid_link">Это не ссылка TailSocks для подключения.</string>
+    <string name="join_invalid_server">Адрес сервера отсутствует, неверен или это http к публичному адресу.</string>
+    <string name="join_invalid_key">Ключа нет, или им нельзя войти на устройстве.</string>
+</resources>

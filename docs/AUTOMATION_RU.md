@@ -99,7 +99,7 @@ adb shell am broadcast -a io.github.bropines.tailscaled.action.SET_BYEDPI -n io.
 
 ## 🔗 Ссылки на экраны (`tailsocks://`)
 
-Ссылка `tailsocks://` открывает экран приложения и больше ничего не делает — токен не нужен, потому что ни одна ссылка не меняет настройки и ничего не запускает; это остаётся за действиями выше. `tailcat/add` только заполняет редактор нового подключения TailCat; сохраняет его пользователь.
+Ссылка `tailsocks://` открывает экран приложения и больше ничего не делает — токен не нужен, потому что ни одна ссылка не меняет настройки и ничего не запускает; это остаётся за действиями выше. `tailcat/add` только заполняет редактор нового подключения TailCat; сохраняет его пользователь. `join` только показывает, к чему подключится; входит пользователь, нажав кнопку.
 
 | Ссылка | Открывает |
 |---|---|
@@ -112,6 +112,7 @@ adb shell am broadcast -a io.github.bropines.tailscaled.action.SET_BYEDPI -n io.
 | `tailsocks://settings/<раздел>` | Настройки на разделе: `appearance`, `account`, `tunnel`, `proxies`, `dns`, `bypass`, `sharing`, `background`, `backup`, `automation`, `diagnostics`, `advanced`; `theme` и `root` открывают тему и Root-режим там, где они находятся на этом устройстве |
 | `tailsocks://settings/<раздел>/<строка>` | Настройки на одной строке раздела — она прокручивается в поле зрения и подсвечивается: `tunnel/mode_vpn`, `account/exit_node`, `background/autostart`, `appearance/language`, `bypass/byedpi`, … Имена строк — идентификаторы каталога настроек (`ui/SettingsCatalog.kt`); если строки сейчас нет на странице, откроется та, что её включает |
 | `tailsocks://settings?q=<слова>` | Настройки с этими словами в строке поиска (в URL-кодировке): `tailsocks://settings?q=kill%20switch` |
+| `tailsocks://join?server=<url>&key=<ключ>` | Подключение к tailnet: показывает сервер и спрашивает; телефон входит только после нажатия **«Подключиться»** (если вход уже выполнен — как новый аккаунт). Такие ссылки создаёт *Add a Phone (TailSocks)* в Headplane |
 | `tailsocks://peers`, `dns`, `netcheck`, `console`, `files`, `taildrive`, `permissions`, `licenses` | этот экран |
 
 ```bash

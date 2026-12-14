@@ -110,6 +110,18 @@ object KeyHandover {
         }
     }
 
+    /**
+     * A key from a `tailsocks://join` link the person confirmed (JoinLink): the
+     * same road as a key from a setup session — written where a typed key
+     * goes, the service restarted, the key cleared once the device is signed
+     * in or clearly will not be, and the server put back if it signed nothing in.
+     */
+    fun join(context: Context, key: String, loginServer: String) {
+        val app = context.applicationContext
+        forgetOutcome()
+        scope.launch(bridge) { begin(app, key, loginServer) }
+    }
+
     /** The screen that drew the code is going away. A confirmed key is left alone (see the bridge). */
     fun close() {
         scope.launch(bridge) { runCatching { Appctr.setupReceiveCancel() } }

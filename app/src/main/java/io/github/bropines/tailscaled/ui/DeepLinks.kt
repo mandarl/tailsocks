@@ -5,12 +5,14 @@ import android.content.Intent
 import android.net.Uri
 import io.github.bropines.tailscaled.core.DeviceProfile
 import io.github.bropines.tailscaled.core.Feature
+import io.github.bropines.tailscaled.core.JoinLink
 
 /**
  * `tailsocks://` links: they open a screen, and nothing more. Any app on the
  * device can open one, so none of them changes a setting or starts anything;
  * that stays with the automation receiver and its token (docs/AUTOMATION.md).
  * `tailcat/add` only fills in a connection's editor — saving is the user's tap.
+ * `join` only shows what it would join (core/JoinLink.kt) — signing in is the user's tap.
  *
  *     tailsocks://serve                     Serve & Funnel
  *     tailsocks://exitnode                  the exit-node picker on the main screen
@@ -23,6 +25,7 @@ import io.github.bropines.tailscaled.core.Feature
  *     tailsocks://settings/<section>/<row>  Settings, on a row of it: the row's page opens
  *                                           with the row in view and marked
  *     tailsocks://settings?q=…              Settings, with that typed into their search
+ *     tailsocks://join?server=…&key=…       join a tailnet with an auth key, after a tap
  *     tailsocks://peers | dns | netcheck | console | files | taildrive | permissions | licenses
  *
  * MainActivity receives them (VIEW, scheme tailsocks) and opens the screen on
@@ -101,6 +104,7 @@ object DeepLinks {
             "taildrive" -> Intent(context, TaildriveActivity::class.java)
             "permissions" -> Intent(context, PermissionsActivity::class.java)
             "licenses" -> Intent(context, LicensesActivity::class.java)
+            JoinLink.HOST -> JoinActivity.intent(context, uri)
             else -> null
         }
     }

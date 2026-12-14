@@ -39,6 +39,12 @@ class DeepLinksTest {
     }
 
     @Test
+    fun everyDeviceOpensAJoinLink() {
+        // The confirmation screen needs no camera or console: a television joins as a phone does.
+        assertNull(DeepLinks.featureOf("join"))
+    }
+
+    @Test
     fun aLinkMayNameTheAdvancedPageAndThePagesUnderIt() {
         for (section in listOf("advanced", "theme", "root", "backup", "automation", "diagnostics")) {
             assertTrue(section, section in DeepLinks.SETTINGS_SECTIONS)

@@ -176,6 +176,15 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         
         val appPrefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
+        // A join link on a fresh install: its own screen is the setup, ahead of the onboarding.
+        val link = intent?.data
+        if (!appPrefs.getBoolean("first_start_done", false) &&
+            link != null && intent?.action == Intent.ACTION_VIEW && link.scheme == DeepLinks.SCHEME && link.host == JoinLink.HOST
+        ) {
+            startActivity(JoinActivity.intent(this, link))
+            finish()
+            return
+        }
         if (!appPrefs.getBoolean("first_start_done", false)) {
             startActivity(Intent(this, FirstStartActivity::class.java))
             finish()

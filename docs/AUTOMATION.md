@@ -99,7 +99,7 @@ adb shell am broadcast -a io.github.bropines.tailscaled.action.SET_BYEDPI -n io.
 
 ## 🔗 Links to screens (`tailsocks://`)
 
-A `tailsocks://` link opens a screen of the app and does nothing else — no token, because no link changes a setting or starts anything; that stays with the actions above. `tailcat/add` only fills in a new TailCat connection's editor; saving it is the user's tap.
+A `tailsocks://` link opens a screen of the app and does nothing else — no token, because no link changes a setting or starts anything; that stays with the actions above. `tailcat/add` only fills in a new TailCat connection's editor; saving it is the user's tap. `join` only shows what it would join; signing in is the user's tap.
 
 | Link | Opens |
 |---|---|
@@ -112,6 +112,7 @@ A `tailsocks://` link opens a screen of the app and does nothing else — no tok
 | `tailsocks://settings/<section>` | Settings on a section: `appearance`, `account`, `tunnel`, `proxies`, `dns`, `bypass`, `sharing`, `background`, `backup`, `automation`, `diagnostics`, `advanced`; `theme` and `root` open the theme and Root mode wherever the device keeps them |
 | `tailsocks://settings/<section>/<row>` | Settings on one row of a section, brought into view and marked: `tunnel/mode_vpn`, `account/exit_node`, `background/autostart`, `appearance/language`, `bypass/byedpi`, … The rows are the ids of the settings catalogue (`ui/SettingsCatalog.kt`); one that is not on its page right now opens the row that brings it |
 | `tailsocks://settings?q=<words>` | Settings with `<words>` typed into their search (URL-encode them): `tailsocks://settings?q=kill%20switch` |
+| `tailsocks://join?server=<url>&key=<auth key>` | Join a tailnet: shows the server and asks; the phone signs in only after **Join** is tapped (a signed-in phone adds a new account). Headplane's *Add a Phone (TailSocks)* makes these |
 | `tailsocks://peers`, `dns`, `netcheck`, `console`, `files`, `taildrive`, `permissions`, `licenses` | that screen |
 
 ```bash
