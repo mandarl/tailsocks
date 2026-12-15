@@ -444,7 +444,7 @@ class MainActivity : ComponentActivity() {
                 val currentVersion = app.packageManager.getPackageInfo(app.packageName, 0).versionName ?: "0.0.0"
                 // Releases, and betas too for whoever asked for them (core/UpdateCheck.kt).
                 val betas = GlobalSettings.isBetaUpdates(app)
-                val tag = UpdateCheck.offer(currentVersion, UpdateCheck.fetch(betas), betas)?.tag
+                val tag = UpdateCheck.offer(currentVersion, UpdateCheck.fetch(app, betas), betas)?.tag
                 if (tag != null) {
                     withContext(Dispatchers.Main) {
                         Toast.makeText(app, app.getString(R.string.main_update_available_format, tag), Toast.LENGTH_LONG).show()

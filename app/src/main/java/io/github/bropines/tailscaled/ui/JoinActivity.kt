@@ -30,6 +30,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import io.github.bropines.tailscaled.R
 import io.github.bropines.tailscaled.core.AccountManager
+import io.github.bropines.tailscaled.core.GlobalSettings
 import io.github.bropines.tailscaled.core.HandoverPhase
 import io.github.bropines.tailscaled.core.JoinLink
 import io.github.bropines.tailscaled.core.KeyHandover
@@ -108,6 +110,15 @@ private fun JoinScreen(parsed: JoinLink.Parsed, onClose: () -> Unit, onOpenApp: 
     var started by rememberSaveable { mutableStateOf(false) }
     val phase by KeyHandover.phase.collectAsState()
 
+    // A console that hosts TailSocks becomes where the app checks for updates, once the
+    // device is signed in to its tailnet: a link that fails to join changes nothing.
+    LaunchedEffect(started, phase) {
+        val updates = (parsed as? JoinLink.Parsed.Ok)?.request?.updates
+        if (started && phase == HandoverPhase.SIGNED_IN && updates != null) {
+            GlobalSettings.setUpdateSource(context, updates)
+        }
+    }
+
     Scaffold(topBar = { AppTopBar(title = stringResource(R.string.join_title), onBack = onClose) }) { padding ->
         Column(
             modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
@@ -157,6 +168,9 @@ private fun Confirm(request: JoinLink.Request, onCancel: () -> Unit, onJoin: (ne
             Text(request.server, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(4.dp))
             Text(stringResource(R.string.join_key_label, maskAuthKey(request.key)), style = MaterialTheme.typography.bodyMedium)
+            request.updatesHost?.let { host ->
+                Text(stringResource(R.string.join_updates_from, host), style = MaterialTheme.typography.bodyMedium)
+            }
         }
     }
     Text(

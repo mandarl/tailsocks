@@ -23,6 +23,22 @@ class JoinLinkTest {
     }
 
     @Test
+    fun readsWhereUpdatesComeFrom() {
+        val r = ok("tailsocks://join?server=https%3A%2F%2Fts.example.com&key=hskey-auth-x&updates=https%3A%2F%2Fhp.example.com%2Fadmin%2Fapi%2Ftailsocks%2F")
+        assertEquals("https://hp.example.com/admin/api/tailsocks", r.updates)
+        assertEquals("hp.example.com", r.updatesHost)
+        assertEquals(null, ok("tailsocks://join?server=ts.example.com&key=hskey-auth-x").updates)
+    }
+
+    @Test
+    fun anUpdateSourceThatIsNotHttpsIsDroppedAndTheLinkStillJoins() {
+        for (bad in listOf("http://hp.example.com/x", "file:///sdcard/a", "https://", "https://u:p@hp.example.com", "https://hp.example.com/x?y=1", "not a url")) {
+            val r = ok("tailsocks://join?server=ts.example.com&key=hskey-auth-x&updates=" + java.net.URLEncoder.encode(bad, "UTF-8"))
+            assertEquals(bad, null, r.updates)
+        }
+    }
+
+    @Test
     fun aServerWithoutSchemeIsHttps() {
         assertEquals("https://ts.example.com", ok("tailsocks://join?server=ts.example.com&key=hskey-auth-x").server)
     }

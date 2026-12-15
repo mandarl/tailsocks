@@ -167,7 +167,7 @@ jobs:
       # -PlintNewApiOnly fails on nothing but a call above minSdk
       # (app/build.gradle.kts); a debug build has no lintVital pass to do it.
       - name: Assemble debug, unit tests and lint (NewApi)
-        run: ./gradlew app:assembleDebug app:testDebugUnitTest app:lintDebug -PlintNewApiOnly -PtargetAbi=arm64-v8a --stacktrace
+        run: ./gradlew app:assembleDebug app:testDebugUnitTest app:lintDebug -PlintNewApiOnly -PtargetAbi=arm64-v8a -PreleaseRepo=${{ github.repository }} --stacktrace
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
 

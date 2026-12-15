@@ -4,9 +4,13 @@ All notable changes to the TailSocks project will be documented in this file. Th
 
 ## [Unreleased]
 
+## [6.8.6] - 2026-12-14
+
 ### Added
 
 - `tailsocks://join` links: a control server and an auth key, joined after a tap on a confirmation screen; Headplane can make them.
+- A join link can carry an `updates` address: an admin console, such as Headplane, that hosts TailSocks. Once the phone has joined, the app checks there for its updates instead of GitHub.
+- A build can name the GitHub repository it updates from (`-PreleaseRepo=owner/name`); CI passes its own, so a fork's builds update from the fork.
 
 ## [6.8.5] - 2026-12-08
 

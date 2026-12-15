@@ -201,6 +201,14 @@ android {
     // download no executable code, and a GitHub APK would not install over its
     // signature anyway. The permission goes through a release manifest that
     // removes it.
+    // The GitHub repository the updater reads releases from, and the About
+    // screen links to: this project's, unless a fork's CI passes its own
+    // (-PreleaseRepo=owner/name). A join link can point the updater at an
+    // admin console instead (core/UpdateCheck.kt).
+    val releaseRepo = (project.findProperty("releaseRepo") ?: "bropines/tailsocks").toString()
+    require(Regex("""^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$""").matches(releaseRepo)) { "releaseRepo must be owner/name: $releaseRepo" }
+    defaultConfig.buildConfigField("String", "RELEASE_REPO", "\"$releaseRepo\"")
+
     val selfUpdate = (project.findProperty("selfUpdate") ?: "true").toString().toBoolean()
     defaultConfig.buildConfigField("boolean", "SELF_UPDATE", selfUpdate.toString())
     if (!selfUpdate) {

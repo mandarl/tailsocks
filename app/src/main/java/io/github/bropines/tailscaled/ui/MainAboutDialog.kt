@@ -264,7 +264,7 @@ internal fun MainAboutDialog(scope: CoroutineScope, onDismiss: () -> Unit, onWha
                                                     scope.launch(Dispatchers.IO) {
                                                         try {
                                                             // The newest release — or beta, for whoever asked for them (core/UpdateCheck.kt).
-                                                            val release = UpdateCheck.latest(GlobalSettings.isBetaUpdates(context))
+                                                            val release = UpdateCheck.latest(context, GlobalSettings.isBetaUpdates(context))
                                                             val apkUrl = UpdateCheck.apkFor(release, Build.SUPPORTED_ABIS.firstOrNull().orEmpty())
                                                             withContext(Dispatchers.Main) {
                                                                 latestVersion = release.tag
@@ -308,7 +308,7 @@ internal fun MainAboutDialog(scope: CoroutineScope, onDismiss: () -> Unit, onWha
                             AboutActionTile(Icons.Default.NewReleases, dlgWhatsNew, Modifier.weight(1f).fillMaxHeight(), onWhatsNew)
                             AboutActionTile(Icons.Default.Code, dlgGithub, Modifier.weight(1f).fillMaxHeight()) {
                                 val opened = links.open(
-                                    latestVersion?.let { UpdateCheck.page(it) } ?: "https://github.com/bropines/tailsocks",
+                                    latestVersion?.let { UpdateCheck.page(it) } ?: UpdateCheck.REPO_PAGE,
                                     dlgGithub
                                 )
                                 if (opened) onDismiss()

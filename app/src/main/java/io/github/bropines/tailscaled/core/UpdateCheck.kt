@@ -1,5 +1,7 @@
 package io.github.bropines.tailscaled.core
 
+import android.content.Context
+import io.github.bropines.tailscaled.BuildConfig
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -7,6 +9,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import java.net.HttpURLConnection
+import java.net.URI
 import java.net.URL
 
 /**
@@ -20,8 +23,17 @@ import java.net.URL
  * release that is newer than it. With it the newest of both by version does.
  */
 object UpdateCheck {
-    private const val RELEASES = "https://github.com/bropines/tailsocks/releases"
-    private const val API = "https://api.github.com/repos/bropines/tailsocks/releases"
+    /** The repository releases come from: this build's (-PreleaseRepo, CI passes its own). */
+    val REPO_PAGE = "https://github.com/${BuildConfig.RELEASE_REPO}"
+    private val RELEASES = "$REPO_PAGE/releases"
+    private val API = "https://api.github.com/repos/${BuildConfig.RELEASE_REPO}/releases"
+
+    /**
+     * Where releases are asked for: an admin console that hosts TailSocks and answers in
+     * GitHub's shape (GlobalSettings.getUpdateSource, set by a join link), else GitHub.
+     */
+    fun api(context: Context): String =
+        GlobalSettings.getUpdateSource(context).trimEnd('/').takeIf { it.isNotEmpty() }?.let { "$it/releases" } ?: API
 
     /** How long the connection, and then each read of the answer, may take. */
     private const val TIMEOUT_MS = 15_000
@@ -68,11 +80,18 @@ object UpdateCheck {
         return (own ?: apks.firstOrNull())?.url
     }
 
-    /** GitHub's answer read: one release (`/releases/latest`) or a list of them (`/releases`). */
-    fun parse(json: String): List<Release> {
+    /**
+     * GitHub's answer read: one release (`/releases/latest`) or a list of them (`/releases`).
+     * A download address relative to [base] (a console hosting the APKs) is made absolute.
+     */
+    fun parse(json: String, base: String? = null): List<Release> {
         val root = AppJson.parseToJsonElement(json)
-        return (if (root is JsonArray) root else listOf(root)).mapNotNull { release(it) }
+        val releases = (if (root is JsonArray) root else listOf(root)).mapNotNull { release(it) }
+        if (base == null) return releases
+        return releases.map { r -> r.copy(assets = r.assets.map { it.copy(url = resolve(base, it.url)) }) }
     }
+
+    private fun resolve(base: String, url: String): String = runCatching { URI(base).resolve(url).toString() }.getOrDefault(url)
 
     private fun release(element: JsonElement): Release? {
         val o = element as? JsonObject ?: return null
@@ -96,8 +115,11 @@ object UpdateCheck {
      * where the pre-releases are too: the ten published last, which is where the newest
      * version is (a list entry carries the release's notes and files, some 15 KB each).
      */
-    fun fetch(betas: Boolean): List<Release> {
-        val connection = URL(if (betas) "$API?per_page=10" else "$API/latest").openConnection() as HttpURLConnection
+    fun fetch(context: Context, betas: Boolean): List<Release> = fetch(api(context), betas)
+
+    fun fetch(api: String, betas: Boolean): List<Release> {
+        val address = if (betas) "$api?per_page=10" else "$api/latest"
+        val connection = URL(address).openConnection() as HttpURLConnection
         // The platform's default is no timeout at all: a network that takes the connection and
         // then says nothing would hold the check, and the thread it runs on, for good.
         connection.connectTimeout = TIMEOUT_MS
@@ -105,9 +127,9 @@ object UpdateCheck {
         connection.requestMethod = "GET"
         connection.setRequestProperty("Accept", "application/vnd.github.v3+json")
         if (connection.responseCode != 200) throw Exception("HTTP ${connection.responseCode}")
-        return parse(connection.inputStream.bufferedReader().use { it.readText() })
+        return parse(connection.inputStream.bufferedReader().use { it.readText() }, address)
     }
 
     /** [fetch], then [newest]: the release this copy compares itself with. Throws when there is none. */
-    fun latest(betas: Boolean): Release = newest(fetch(betas), betas) ?: throw Exception("no release")
+    fun latest(context: Context, betas: Boolean): Release = newest(fetch(context, betas), betas) ?: throw Exception("no release")
 }

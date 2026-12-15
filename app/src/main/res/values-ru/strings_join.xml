@@ -19,4 +19,5 @@
     <string name="join_invalid_link">Это не ссылка TailSocks для подключения.</string>
     <string name="join_invalid_server">Адрес сервера отсутствует, неверен или это http к публичному адресу.</string>
     <string name="join_invalid_key">Ключа нет, или им нельзя войти на устройстве.</string>
+    <string name="join_updates_from">Обновления приложения будут приходить с %1$s.</string>
 </resources>

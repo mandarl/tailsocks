@@ -673,6 +673,12 @@ object GlobalSettings {
      */
     fun isBetaUpdates(context: Context): Boolean = getBoolean(context, "update_beta_channel", false)
     fun setBetaUpdates(context: Context, enabled: Boolean) = setBoolean(context, "update_beta_channel", enabled)
+    /**
+     * Where the update check asks instead of GitHub: an admin console that hosts TailSocks,
+     * set by the join link the device joined with (JoinLink.Request.updates). Empty for GitHub.
+     */
+    fun getUpdateSource(context: Context): String = getString(context, "update_source", "")
+    fun setUpdateSource(context: Context, url: String) = setString(context, "update_source", url)
 
     // -------------------------------------------------------------------------
     // Settings export

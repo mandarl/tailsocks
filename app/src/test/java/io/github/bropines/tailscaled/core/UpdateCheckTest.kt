@@ -99,7 +99,17 @@ class UpdateCheckTest {
         assertTrue(list.first().prerelease)
         assertEquals("v5.1.0-beta.1", UpdateCheck.offer("5.0.0", list, betas = true)?.tag)
         assertNull(UpdateCheck.offer("5.0.0", list, betas = false))
-        assertEquals("https://github.com/bropines/tailsocks/releases/tag/v5.1.0-beta.1", UpdateCheck.page(list.first().tag))
+        assertEquals("${UpdateCheck.REPO_PAGE}/releases/tag/v5.1.0-beta.1", UpdateCheck.page(list.first().tag))
+    }
+
+    @Test
+    fun aConsolesRelativeDownloadIsMadeAbsolute() {
+        val json = """{"tag_name":"v5.0.0","assets":[
+            {"name":"a.apk","browser_download_url":"/admin/api/tailsocks/apk/a.apk"},
+            {"name":"b.apk","browser_download_url":"https://github.com/o/r/releases/download/v5.0.0/b.apk"}]}"""
+        val assets = UpdateCheck.parse(json, "https://hp.example.com/admin/api/tailsocks/releases/latest").single().assets
+        assertEquals("https://hp.example.com/admin/api/tailsocks/apk/a.apk", assets[0].url)
+        assertEquals("https://github.com/o/r/releases/download/v5.0.0/b.apk", assets[1].url)
     }
 
     @Test

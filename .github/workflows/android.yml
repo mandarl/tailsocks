@@ -258,7 +258,7 @@ jobs:
       - name: Build APK
         run: |
           chmod +x gradlew
-          ./gradlew ${{ steps.gradle_command.outputs.command }} --stacktrace
+          ./gradlew ${{ steps.gradle_command.outputs.command }} -PreleaseRepo=${{ github.repository }} --stacktrace
         env:
           KEYSTORE_FILE: release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -277,7 +277,7 @@ jobs:
             *assembleRelease*) TESTS=app:testReleaseUnitTest ;;
             *) TESTS=app:testDebugUnitTest ;;
           esac
-          ./gradlew $TESTS --stacktrace
+          ./gradlew $TESTS -PreleaseRepo=${{ github.repository }} --stacktrace
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
 

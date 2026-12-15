@@ -20,9 +20,18 @@ object JoinLink {
         /** The control server, as BaseUrlRules gives it back: https, or http to a private host. */
         val server: String,
         val key: String,
+        /**
+         * Where the app checks for its own updates once joined: an admin console that hosts
+         * TailSocks (Headplane's `<base>/api/tailsocks`). https only; anything else is dropped,
+         * and the link still joins.
+         */
+        val updates: String? = null,
     ) {
         /** The server's host, for the screen. */
         val serverHost: String get() = URI(server).host ?: server
+
+        /** The update source's host, for the screen. */
+        val updatesHost: String? get() = updates?.let { URI(it).host }
     }
 
     enum class Problem {
@@ -57,7 +66,17 @@ object JoinLink {
         val key = query["key"].orEmpty().trim()
         if (key.isEmpty()) return Parsed.Invalid(Problem.MISSING_KEY)
         if (!KeyField.of(key).sendable) return Parsed.Invalid(Problem.BAD_KEY)
-        return Parsed.Ok(Request(server, key))
+        return Parsed.Ok(Request(server, key, updateSource(query["updates"])))
+    }
+
+    /** An https URL with a host and no query or fragment, without its trailing slash; else null. */
+    fun updateSource(raw: String?): String? {
+        val text = raw?.trim()?.trimEnd('/').orEmpty()
+        if (text.isEmpty()) return null
+        val uri = runCatching { URI(text) }.getOrNull() ?: return null
+        if (!uri.scheme.equals("https", ignoreCase = true) || uri.host.isNullOrEmpty()) return null
+        if (uri.rawQuery != null || uri.rawFragment != null || uri.rawUserInfo != null) return null
+        return text
     }
 
     /** The first value of each parameter, decoded. */

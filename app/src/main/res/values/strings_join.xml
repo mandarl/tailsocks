@@ -19,4 +19,5 @@
     <string name="join_invalid_link">It is not a TailSocks join link.</string>
     <string name="join_invalid_server">Its server address is missing, malformed, or plain http to a public address.</string>
     <string name="join_invalid_key">Its key is missing or cannot sign a device in.</string>
+    <string name="join_updates_from">App updates will come from %1$s.</string>
 </resources>
